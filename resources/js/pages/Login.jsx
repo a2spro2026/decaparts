@@ -180,7 +180,13 @@ export default function Login() {
         return () => window.removeEventListener('pageshow', onPageShow);
     }, []);
 
-    const openPanel = () => {
+    const togglePanel = () => {
+        if (panelOpen) {
+            clearFields();
+            setError('');
+            setPanelOpen(false);
+            return;
+        }
         setPanelOpen(true);
     };
 
@@ -217,7 +223,7 @@ export default function Login() {
     return (
         <div
             className={`relative min-h-screen flex flex-col bg-black overflow-hidden ${panelOpen ? '' : 'cursor-pointer'}`}
-            onClick={openPanel}
+            onClick={togglePanel}
         >
             <div className="absolute inset-0 overflow-hidden">
                 <img
