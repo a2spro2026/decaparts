@@ -180,12 +180,8 @@ export default function Login() {
         return () => window.removeEventListener('pageshow', onPageShow);
     }, []);
 
-    const togglePanel = () => {
-        if (panelOpen) {
-            clearFields();
-            setError('');
-        }
-        setPanelOpen((open) => !open);
+    const openPanel = () => {
+        setPanelOpen(true);
     };
 
     const handleSubmit = async (e) => {
@@ -219,41 +215,16 @@ export default function Login() {
     };
 
     return (
-        <div className="relative min-h-screen flex flex-col bg-black overflow-hidden">
+        <div
+            className={`relative min-h-screen flex flex-col bg-black overflow-hidden ${panelOpen ? '' : 'cursor-pointer'}`}
+            onClick={openPanel}
+        >
             <div className="absolute inset-0 overflow-hidden">
                 <img
                     src="/images/login-bg-v3.jpg"
                     alt=""
                     className="absolute inset-0 h-full w-full object-cover object-[20%_center]"
                 />
-            </div>
-
-            <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 group">
-                <motion.button
-                    type="button"
-                    onClick={togglePanel}
-                    whileHover={{ scale: 1.06 }}
-                    whileTap={{ scale: 0.92 }}
-                    aria-label={panelOpen ? 'Masquer le panneau' : 'Afficher le panneau'}
-                    aria-pressed={panelOpen}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md ring-1 ring-orange-500/70 shadow-lg shadow-black/50 hover:bg-black/65 hover:ring-orange-400 transition-colors"
-                >
-                    <AnimatePresence mode="wait" initial={false}>
-                        <motion.span
-                            key={panelOpen ? 'hide' : 'show'}
-                            initial={{ opacity: 0, rotate: -90, scale: 0.5 }}
-                            animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                            exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
-                            transition={{ duration: 0.2 }}
-                            className="block"
-                        >
-                            {panelOpen ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                        </motion.span>
-                    </AnimatePresence>
-                </motion.button>
-                <span className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-md bg-black/80 px-2 py-1 text-[11px] text-zinc-200 ring-1 ring-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
-                    {panelOpen ? 'Masquer le panneau' : 'Afficher le panneau'}
-                </span>
             </div>
 
             <div className="relative z-10 flex flex-1 items-center justify-end px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 pt-20 pb-16 min-h-0">
@@ -265,7 +236,8 @@ export default function Login() {
                     animate={{ opacity: 1, x: 0, scale: 1 }}
                     exit={{ opacity: 0, x: 40, scale: 0.96 }}
                     transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="w-full max-w-[400px] shrink-0"
+                    className="w-full max-w-[400px] shrink-0 cursor-default"
+                    onClick={(e) => e.stopPropagation()}
                 >
                         <div className="lg:hidden mb-4">
                             <LoginBranding compact />
@@ -441,7 +413,7 @@ export default function Login() {
                         <span className="font-bold text-brand-orange">DECA PARTS / A2SPRO</span>
                         <span className="ml-2 text-zinc-400">© 2026 – Tous droits réservés</span>
                     </p>
-                    <a href="tel:+212654329362" className="flex items-center gap-2 hover:text-white transition-colors">
+                    <a href="tel:+212654329362" onClick={(e) => e.stopPropagation()} className="flex items-center gap-2 hover:text-white transition-colors">
                         <Phone className="w-3.5 h-3.5 text-brand-orange" />
                         +212 6 54 32 93 62
                     </a>
