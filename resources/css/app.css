@@ -216,7 +216,7 @@
     }
 
     .login-card-wrapper {
-        animation: login-float 7s ease-in-out infinite;
+        animation: none;
     }
 
     .login-card-border {

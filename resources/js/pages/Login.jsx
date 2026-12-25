@@ -171,13 +171,32 @@ export default function Login() {
 
     useEffect(() => {
         clearFields();
+        const html = document.documentElement;
+        const body = document.body;
+        const prevHtmlOverflow = html.style.overflow;
+        const prevBodyOverflow = body.style.overflow;
+        const prevHtmlHeight = html.style.height;
+        const prevBodyHeight = body.style.height;
+        const prevOverscroll = body.style.overscrollBehavior;
+        html.style.overflow = 'hidden';
+        body.style.overflow = 'hidden';
+        html.style.height = '100%';
+        body.style.height = '100%';
+        body.style.overscrollBehavior = 'none';
         const onPageShow = () => {
             clearFields();
             setError('');
             setPanelOpen(false);
         };
         window.addEventListener('pageshow', onPageShow);
-        return () => window.removeEventListener('pageshow', onPageShow);
+        return () => {
+            window.removeEventListener('pageshow', onPageShow);
+            html.style.overflow = prevHtmlOverflow;
+            body.style.overflow = prevBodyOverflow;
+            html.style.height = prevHtmlHeight;
+            body.style.height = prevBodyHeight;
+            body.style.overscrollBehavior = prevOverscroll;
+        };
     }, []);
 
     const togglePanel = () => {
@@ -222,18 +241,19 @@ export default function Login() {
 
     return (
         <div
-            className={`relative min-h-screen flex flex-col bg-black overflow-hidden ${panelOpen ? '' : 'cursor-pointer'}`}
+            className={`relative h-dvh w-full flex flex-col bg-black overflow-hidden ${panelOpen ? '' : 'cursor-pointer'}`}
             onClick={togglePanel}
         >
-            <div className="absolute inset-0 overflow-hidden">
+            <div className="fixed inset-0 overflow-hidden pointer-events-none">
                 <img
                     src="/images/login-bg-v3.jpg"
                     alt=""
-                    className="absolute inset-0 h-full w-full object-cover object-[20%_center]"
+                    draggable={false}
+                    className="absolute inset-0 h-full w-full object-cover object-[20%_center] select-none"
                 />
             </div>
 
-            <div className="relative z-10 flex flex-1 items-center justify-end px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 pt-20 pb-16 min-h-0">
+            <div className="relative z-10 flex flex-1 items-center justify-end px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 pt-4 pb-12 min-h-0 overflow-hidden">
               <AnimatePresence>
                 {panelOpen && (
                 <motion.div
@@ -242,7 +262,7 @@ export default function Login() {
                     animate={{ opacity: 1, x: 0, scale: 1 }}
                     exit={{ opacity: 0, x: 40, scale: 0.96 }}
                     transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="w-full max-w-[400px] shrink-0 cursor-default"
+                    className="w-full max-w-[400px] max-h-full overflow-y-auto overscroll-contain shrink-0 cursor-default"
                     onClick={(e) => e.stopPropagation()}
                 >
                         <div className="lg:hidden mb-4">
@@ -253,7 +273,7 @@ export default function Login() {
                             <motion.div
                                 whileHover={{ scale: 1.01 }}
                                 transition={{ type: 'spring', stiffness: 300 }}
-                                className="relative login-card-shine login-card-glow login-panel bg-black/55 backdrop-blur-xl rounded-[14px] p-8 border border-white/10 overflow-hidden"
+                                className="relative login-card-shine login-card-glow login-panel bg-black/55 backdrop-blur-xl rounded-[14px] p-4 sm:p-5 border border-white/10 overflow-hidden"
                             >
                                 {/* Reflet coin */}
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-brand-orange/15 to-transparent rounded-bl-full pointer-events-none" />
@@ -261,7 +281,7 @@ export default function Login() {
 
                                 <div className="relative z-[2]">
                                     <motion.div
-                                        className="text-center mb-6"
+                                        className="text-center mb-3"
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.35 }}
@@ -270,7 +290,7 @@ export default function Login() {
                                             initial={{ opacity: 0, scale: 0.92 }}
                                             animate={{ opacity: 1, scale: 1 }}
                                             transition={{ delay: 0.2, type: 'spring', stiffness: 140 }}
-                                            className="mb-4"
+                                            className="mb-2"
                                         >
                                             <LoginBrandLogo size="md" />
                                         </motion.div>
@@ -278,7 +298,7 @@ export default function Login() {
                                         <div className="mx-auto mt-3 h-px w-16 bg-gradient-to-r from-transparent via-orange-500/70 to-transparent" />
                                     </motion.div>
 
-                                    <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off" data-lpignore="true" data-1p-ignore="true">
+                                    <form onSubmit={handleSubmit} className="space-y-3" autoComplete="off" data-lpignore="true" data-1p-ignore="true">
                                         <AnimatePresence>
                                             {error && (
                                                 <motion.div
@@ -400,7 +420,7 @@ export default function Login() {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: 0.6 }}
-                                        className="mt-5 flex items-center gap-2 p-3 rounded-xl bg-gradient-to-r from-black/80 to-zinc-900/90 text-xs text-zinc-400 border border-zinc-800"
+                                        className="mt-3 flex items-center gap-2 p-2.5 rounded-xl bg-gradient-to-r from-black/80 to-zinc-900/90 text-xs text-zinc-400 border border-zinc-800"
                                     >
                                         <Shield className="w-4 h-4 text-brand-orange shrink-0" />
                                         Connexion sécurisée — vos données sont protégées.
